@@ -1,0 +1,817 @@
+/**
+ * Utilities CSS
+ * Санаторий Щучинск — Дополнительные утилиты и хелперы
+ */
+
+/* ============================================
+ * ANIMATION UTILITIES
+ * ============================================ */
+
+/* Fade animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale animations */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Slide animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Bounce animations */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Spin animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Wiggle animation */
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Glow animation */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--color-accent-700),
+                0 0 10px var(--color-accent-700),
+                0 0 15px var(--color-accent-700);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--color-accent-700),
+                0 0 20px var(--color-accent-700),
+                0 0 30px var(--color-accent-700);
+  }
+}
+
+/* Animation utility classes */
+.animate-fadeIn { animation: fadeIn var(--transition-normal) var(--ease-out); }
+.animate-fadeOut { animation: fadeOut var(--transition-normal) var(--ease-in); }
+.animate-fadeInUp { animation: fadeInUp var(--transition-slow) var(--ease-out); }
+.animate-fadeInDown { animation: fadeInDown var(--transition-slow) var(--ease-out); }
+.animate-fadeInLeft { animation: fadeInLeft var(--transition-slow) var(--ease-out); }
+.animate-fadeInRight { animation: fadeInRight var(--transition-slow) var(--ease-out); }
+
+.animate-scaleIn { animation: scaleIn var(--transition-normal) var(--ease-out-back); }
+.animate-scaleOut { animation: scaleOut var(--transition-normal) var(--ease-in); }
+
+.animate-slideInUp { animation: slideInUp var(--transition-slow) var(--ease-out); }
+.animate-slideInDown { animation: slideInDown var(--transition-slow) var(--ease-out); }
+.animate-slideInLeft { animation: slideInLeft var(--transition-slow) var(--ease-out); }
+.animate-slideInRight { animation: slideInRight var(--transition-slow) var(--ease-out); }
+
+.animate-bounce { animation: bounce 2s infinite; }
+.animate-bounceIn { animation: bounceIn 0.6s var(--ease-out-back); }
+.animate-pulse { animation: pulse 2s infinite; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-shake { animation: shake 0.5s; }
+.animate-wiggle { animation: wiggle 0.5s; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-glow { animation: glow 2s ease-in-out infinite; }
+
+/* Animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Animation durations */
+.duration-100 { animation-duration: 100ms; }
+.duration-200 { animation-duration: 200ms; }
+.duration-300 { animation-duration: 300ms; }
+.duration-500 { animation-duration: 500ms; }
+.duration-700 { animation-duration: 700ms; }
+.duration-1000 { animation-duration: 1000ms; }
+.duration-2000 { animation-duration: 2000ms; }
+
+/* Animation fill modes */
+.animate-fill-forwards { animation-fill-mode: forwards; }
+.animate-fill-backwards { animation-fill-mode: backwards; }
+.animate-fill-both { animation-fill-mode: both; }
+.animate-fill-none { animation-fill-mode: none; }
+
+/* Animation iteration */
+.animate-infinite { animation-iteration-count: infinite; }
+.animate-once { animation-iteration-count: 1; }
+.animate-twice { animation-iteration-count: 2; }
+
+/* ============================================
+ * SKELETON LOADING
+ * ============================================ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-tertiary) 0%,
+    var(--color-bg-secondary) 50%,
+    var(--color-bg-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-text {
+  height: 1em;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-title {
+  height: 2em;
+  width: 60%;
+  margin-bottom: var(--space-4);
+}
+
+.skeleton-image {
+  aspect-ratio: 16/9;
+  width: 100%;
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+}
+
+.skeleton-card {
+  padding: var(--space-4);
+}
+
+.skeleton-card .skeleton-text {
+  width: 100%;
+}
+
+.skeleton-card .skeleton-text:nth-child(2) {
+  width: 90%;
+}
+
+.skeleton-card .skeleton-text:nth-child(3) {
+  width: 95%;
+}
+
+/* ============================================
+ * CUSTOM CURSOR (Desktop only)
+ * ============================================ */
+
+@media (pointer: fine) and (min-width: 1024px) {
+  .cursor-dot,
+  .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-full);
+    pointer-events: none;
+    z-index: var(--z-tooltip);
+    mix-blend-mode: difference;
+  }
+  
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-neutral-0);
+  }
+  
+  .cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-neutral-0);
+    transition: width var(--transition-fast), height var(--transition-fast);
+  }
+  
+  /* Cursor hover states */
+  body.cursor-hover .cursor-outline {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  body.cursor-hover .cursor-dot {
+    opacity: 0;
+  }
+}
+
+/* ============================================
+ * SCROLL-DRIVEN ANIMATIONS
+ * ============================================ */
+
+@supports (animation-timeline: scroll()) {
+  /* Parallax effect */
+  .scroll-parallax {
+    animation: parallax linear;
+    animation-timeline: scroll(root);
+    animation-range: entry 0% cover 100%;
+  }
+  
+  @keyframes parallax {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-100px);
+    }
+  }
+  
+  /* Fade in on scroll */
+  .scroll-fade-in {
+    animation: fadeIn linear;
+    animation-timeline: scroll(root);
+    animation-range: entry 0% entry 20%;
+  }
+  
+  /* Scale on scroll */
+  .scroll-scale {
+    animation: scaleIn linear;
+    animation-timeline: scroll(root);
+    animation-range: entry 0% entry 30%;
+  }
+  
+  /* Slide up on scroll */
+  .scroll-slide-up {
+    animation: fadeInUp linear;
+    animation-timeline: scroll(root);
+    animation-range: entry 0% entry 30%;
+  }
+  
+  /* Progress indicator */
+  .scroll-progress {
+    animation: progress linear;
+    animation-timeline: scroll(root);
+  }
+  
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ============================================
+ * INTERSECTION OBSERVER TRIGGERS
+ * ============================================ */
+
+/* Elements that will be animated on view */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow) var(--ease-out),
+              transform var(--transition-slow) var(--ease-out);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animation delays */
+.animate-on-scroll[data-delay="100"] { transition-delay: 100ms; }
+.animate-on-scroll[data-delay="200"] { transition-delay: 200ms; }
+.animate-on-scroll[data-delay="300"] { transition-delay: 300ms; }
+.animate-on-scroll[data-delay="400"] { transition-delay: 400ms; }
+.animate-on-scroll[data-delay="500"] { transition-delay: 500ms; }
+
+/* ============================================
+ * MAGNETIC BUTTON EFFECT
+ * ============================================ */
+
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+              rgba(255, 255, 255, 0.3) 0%, 
+              transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.magnetic-btn:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+ * GLASS MORPHISM
+ * ============================================ */
+
+.glass {
+  background: var(--glass-bg, rgba(255, 255, 255, 0.8));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.3));
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+ * GRADIENT UTILITIES
+ * ============================================ */
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary-700), var(--color-primary-600));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent-700), var(--color-accent-600));
+}
+
+.gradient-warm {
+  background: linear-gradient(135deg, var(--color-warm-300), var(--color-warm-400));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-700), var(--color-accent-700));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+ * DIVIDER UTILITIES
+ * ============================================ */
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  border: none;
+  margin: var(--space-8) 0;
+}
+
+.divider--vertical {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+}
+
+/* ============================================
+ * BADGE UTILITIES
+ * ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.badge--primary {
+  background: var(--color-primary-700);
+  color: var(--color-text-inverse);
+}
+
+.badge--accent {
+  background: var(--color-accent-700);
+  color: var(--color-text-inverse);
+}
+
+.badge--success {
+  background: var(--color-success);
+  color: var(--color-text-inverse);
+}
+
+.badge--warning {
+  background: var(--color-warning);
+  color: var(--color-neutral-900);
+}
+
+.badge--error {
+  background: var(--color-error);
+  color: var(--color-text-inverse);
+}
+
+.badge--neutral {
+  background: var(--color-neutral-200);
+  color: var(--color-neutral-700);
+}
+
+.badge--outline {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.badge--sm {
+  padding: var(--space-0) var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.badge--lg {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+/* ============================================
+ * AVATAR UTILITIES
+ * ============================================ */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-xs);
+}
+
+.avatar--lg {
+  width: 56px;
+  height: 56px;
+  font-size: var(--font-size-lg);
+}
+
+.avatar--xl {
+  width: 80px;
+  height: 80px;
+  font-size: var(--font-size-2xl);
+}
+
+.avatar-group {
+  display: flex;
+}
+
+.avatar-group .avatar {
+  margin-left: -8px;
+  border: 2px solid var(--color-bg);
+}
+
+.avatar-group .avatar:first-child {
+  margin-left: 0;
+}
+
+/* ============================================
+ * LOADING SPINNER
+ * ============================================ */
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent-700);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 1px;
+}
+
+.spinner--lg {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+/* ============================================
+ * TOAST NOTIFICATIONS
+ * ============================================ */
+
+.toast {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--color-border);
+  z-index: var(--z-toast);
+  transform: translateX(calc(100% + var(--space-6)));
+  opacity: 0;
+  transition: transform var(--transition-slow) var(--ease-out-expo),
+              opacity var(--transition-fast) var(--ease-in-out);
+}
+
+.toast--visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast--success {
+  border-left: 4px solid var(--color-success);
+}
+
+.toast--error {
+  border-left: 4px solid var(--color-error);
+}
+
+.toast--warning {
+  border-left: 4px solid var(--color-warning);
+}
+
+.toast--info {
+  border-left: 4px solid var(--color-info);
+}
+
+/* ============================================
+ * MISC UTILITIES
+ * ============================================ */
+
+/* Prevent text wrapping */
+.text-nowrap { white-space: nowrap; }
+
+/* Word break */
+.break-all { word-break: break-all; }
+.break-word { word-break: break-word; }
+
+/* Overflow */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Invert colors */
+.invert { filter: invert(1); }
+.invert-0 { filter: invert(0); }
+
+/* Grayscale */
+.grayscale { filter: grayscale(1); }
+.grayscale-0 { filter: grayscale(0); }
+
+/* Sepia */
+.sepia { filter: sepia(1); }
+.sepia-0 { filter: sepia(0); }
+
+/* Blur */
+.blur-sm { filter: blur(4px); }
+.blur-md { filter: blur(8px); }
+.blur-lg { filter: blur(16px); }
+
+/* Mix blend modes */
+.blend-normal { mix-blend-mode: normal; }
+.blend-multiply { mix-blend-mode: multiply; }
+.blend-screen { mix-blend-mode: screen; }
+.blend-overlay { mix-blend-mode: overlay; }
+.blend-darken { mix-blend-mode: darken; }
+.blend-lighten { mix-blend-mode: lighten; }
+.blend-difference { mix-blend-mode: difference; }
+.blend-exclusion { mix-blend-mode: exclusion; }
+.blend-hue { mix-blend-mode: hue; }
+.blend-saturation { mix-blend-mode: saturation; }
+.blend-color { mix-blend-mode: color; }
+.blend-luminosity { mix-blend-mode: luminosity; }
+
+/* ============================================
+ * PRINT UTILITIES
+ * ============================================ */
+
+.print-hidden {
+  @media print {
+    display: none !important;
+  }
+}
+
+.print-only {
+  display: none !important;
+  @media print {
+    display: block !important;
+  }
+}
+
+.print-break-before {
+  @media print {
+    page-break-before: always;
+  }
+}
+
+.print-break-after {
+  @media print {
+    page-break-after: always;
+  }
+}

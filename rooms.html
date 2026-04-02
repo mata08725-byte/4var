@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проживание | Санаторий Щучинск</title>
+  <meta name="description" content="Комфортабельные номера: Стандарт, Комфорт, Люкс. Премиальный сервис и уютная атмосфера.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <style>
+    :root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0}body.loaded{opacity:1}
+  </style>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <style>
+    .page-header{padding:calc(var(--header-height) + var(--space-12)) 0 var(--space-12);background:linear-gradient(135deg,var(--color-warm-300),var(--color-warm-200))}
+    .page-header__title,.page-header__subtitle{color:var(--color-text);text-align:center}
+    .page-header__title{font-size:var(--font-size-5xl);margin-bottom:var(--space-4)}
+    .page-header__subtitle{font-size:var(--font-size-lg);max-width:600px;margin-inline:auto}
+    .page-breadcrumb{display:flex;justify-content:center;gap:var(--space-2);margin-bottom:var(--space-8);font-size:var(--font-size-sm)}
+    .page-breadcrumb a{color:var(--color-text-secondary)}.page-breadcrumb a:hover{color:var(--color-accent-700)}
+    .page-breadcrumb__separator{color:var(--color-text-tertiary)}.page-breadcrumb__current{font-weight:var(--font-weight-medium)}
+    .rooms-intro{padding-block:var(--space-12);text-align:center}
+    .rooms-intro__text{max-width:700px;margin-inline:auto;font-size:var(--font-size-base);line-height:var(--line-height-relaxed)}
+    .rooms-catalog{padding-block:var(--space-16);background:var(--color-bg-secondary)}
+    .rooms-grid{display:grid;gap:var(--space-8)}
+    @media(min-width:768px){.rooms-grid{grid-template-columns:repeat(2,1fr)}}
+    .room-card{background:var(--color-surface);border-radius:var(--radius-2xl);overflow:hidden;border:1px solid var(--color-border-light);box-shadow:var(--shadow-md)}
+    .room-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
+    .room-card__image{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--color-bg-tertiary)}
+    .room-card__image img{width:100%;height:100%;object-fit:cover}
+    .room-card__gallery-btn{position:absolute;top:var(--space-4);right:var(--space-4);width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,0.5);border-radius:var(--radius-full);cursor:pointer}
+    .room-card__content{padding:var(--space-6)}
+    .room-card__header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}
+    .room-card__title{font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold)}
+    .room-card__area{font-size:var(--font-size-sm);color:var(--color-text-tertiary)}
+    .room-card__amenities{list-style:none;margin-bottom:var(--space-5)}
+    .room-card__amenities li{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--space-2)}
+    .room-card__amenities svg{color:var(--color-accent-700);flex-shrink:0}
+    .room-card__footer{display:flex;justify-content:space-between;align-items:center;padding-top:var(--space-4);border-top:1px solid var(--color-border-light)}
+    .room-card__price{font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);color:var(--color-primary-700)}
+    .amenities-section{padding-block:var(--space-16)}
+    .amenities-grid{display:grid;gap:var(--space-6)}
+    @media(min-width:640px){.amenities-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.amenities-grid{grid-template-columns:repeat(4,1fr)}}
+    .amenity-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-6)}
+    .amenity-item__icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;color:var(--color-accent-700);background:var(--color-warm-200);border-radius:var(--radius-xl);margin-bottom:var(--space-4)}
+    .amenity-item__title{font-size:var(--font-size-base);font-weight:var(--font-weight-medium)}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link" aria-current="page">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link mobile-nav__link--active">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="page-header"><div class="container"><nav class="page-breadcrumb"><a href="index.html">Главная</a><span class="page-breadcrumb__separator">/</span><span class="page-breadcrumb__current">Проживание</span></nav><h1 class="page-header__title">Номера и категории</h1><p class="page-header__subtitle">Комфортабельные номера различных категорий для вашего отдыха</p></div></section>
+    <section class="rooms-intro"><div class="container"><p class="rooms-intro__text">Все номера оснащены современной мебелью, кондиционером, телевизором, мини-баром и бесплатным Wi-Fi. Уборка производится ежедневно.</p></div></section>
+    <section class="rooms-catalog"><div class="container">
+      <div class="rooms-grid">
+        <article class="room-card">
+          <div class="room-card__image"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23f5f0e6' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='28'%3EСтандарт%3C/text%3E%3C/svg%3E" alt="Стандарт" loading="lazy"><button class="room-card__gallery-btn" aria-label="Галерея">📷</button></div>
+          <div class="room-card__content">
+            <div class="room-card__header"><h3 class="room-card__title">Стандарт</h3><span class="room-card__area">28 м²</span></div>
+            <ul class="room-card__amenities"><li>🛏️ Двухместное размещение</li><li>📺 TV, Wi-Fi</li><li>❄️ Кондиционер</li><li>🍽️ Завтрак включён</li></ul>
+            <div class="room-card__footer"><span class="room-card__price">от 25 000 ₸ / ночь</span><a href="booking.html" class="btn btn--primary">Выбрать</a></div>
+          </div>
+        </article>
+        <article class="room-card">
+          <div class="room-card__image"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23e8dcc8' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='28'%3EКомфорт%3C/text%3E%3C/svg%3E" alt="Комфорт" loading="lazy"><button class="room-card__gallery-btn" aria-label="Галерея">📷</button></div>
+          <div class="room-card__content">
+            <div class="room-card__header"><h3 class="room-card__title">Комфорт</h3><span class="room-card__area">36 м²</span></div>
+            <ul class="room-card__amenities"><li>🛏️ Двухместное размещение</li><li>📺 TV, Wi-Fi, мини-бар</li><li>❄️ Кондиционер</li><li>🍽️ Полупансион</li></ul>
+            <div class="room-card__footer"><span class="room-card__price">от 35 000 ₸ / ночь</span><a href="booking.html" class="btn btn--primary">Выбрать</a></div>
+          </div>
+        </article>
+        <article class="room-card">
+          <div class="room-card__image"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23c9a96a' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='28'%3EЛюкс%3C/text%3E%3C/svg%3E" alt="Люкс" loading="lazy"><button class="room-card__gallery-btn" aria-label="Галерея">📷</button></div>
+          <div class="room-card__content">
+            <div class="room-card__header"><h3 class="room-card__title">Люкс</h3><span class="room-card__area">52 м²</span></div>
+            <ul class="room-card__amenities"><li>👨‍👩‍👧‍👦 До 4 человек</li><li>📺 TV, Wi-Fi, мини-бар, балкон</li><li>❄️ Кондиционер</li><li>🍽️ Полный пансион</li></ul>
+            <div class="room-card__footer"><span class="room-card__price">от 55 000 ₸ / ночь</span><a href="booking.html" class="btn btn--primary">Выбрать</a></div>
+          </div>
+        </article>
+        <article class="room-card">
+          <div class="room-card__image"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23a8d8c8' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='28'%3EПрезидентский%3C/text%3E%3C/svg%3E" alt="Президентский" loading="lazy"><button class="room-card__gallery-btn" aria-label="Галерея">📷</button></div>
+          <div class="room-card__content">
+            <div class="room-card__header"><h3 class="room-card__title">Президентский</h3><span class="room-card__area">85 м²</span></div>
+            <ul class="room-card__amenities"><li>👑 2 спальни, гостиная</li><li>📺 Домашний кинотеатр</li><li>🛁 Джакузи</li><li>🍽️ VIP-обслуживание</li></ul>
+            <div class="room-card__footer"><span class="room-card__price">от 95 000 ₸ / ночь</span><a href="booking.html" class="btn btn--primary">Выбрать</a></div>
+          </div>
+        </article>
+      </div>
+    </div></section>
+    <section class="amenities-section"><div class="container">
+      <header class="section-header"><h2 class="section-title">Удобства номера</h2><p class="section-subtitle">Всё необходимое для комфортного проживания</p></header>
+      <div class="amenities-grid">
+        <div class="amenity-item"><div class="amenity-item__icon">📶</div><h3 class="amenity-item__title">Wi-Fi</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">❄️</div><h3 class="amenity-item__title">Кондиционер</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">📺</div><h3 class="amenity-item__title">TV</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">🧊</div><h3 class="amenity-item__title">Мини-бар</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">🚿</div><h3 class="amenity-item__title">Душ</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">🧴</div><h3 class="amenity-item__title">Косметика</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">👕</div><h3 class="amenity-item__title">Халат</h3></div>
+        <div class="amenity-item"><div class="amenity-item__icon">🧹</div><h3 class="amenity-item__title">Уборка</h3></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer__grid">
+    <div class="footer__brand"><a href="index.html" class="footer__logo"><svg class="footer__logo-icon" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 4L4 14V34L24 44L44 34V14L24 4Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="footer__logo-text">Щучинск</span></a><p class="footer__tagline">Гармония природы и здоровья</p></div>
+    <div class="footer__nav"><h3 class="footer__title">Навигация</h3><ul class="footer__list"><li><a href="about.html">О санатории</a></li><li><a href="treatment.html">Лечение</a></li><li><a href="rooms.html">Проживание</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
+    <div class="footer__contacts"><h3 class="footer__title">Контакты</h3><ul class="footer__list"><li><a href="tel:+77163612345">+7 (71636) 1-23-45</a></li><li><a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a></li></ul></div>
+  </div></div></footer>
+  <script src="js/main-standalone.js" defer></script>
+</body>
+</html>

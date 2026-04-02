@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование | Санаторий Щучинск</title>
+  <meta name="description" content="Забронировать путёвку в санаторий Щучинск онлайн. Выбор дат, программы лечения и номера.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <style>:root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,sans-serif}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0}body.loaded{opacity:1}</style>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <style>
+    .page-header{padding:calc(var(--header-height)+var(--space-12)) 0 var(--space-12);background:linear-gradient(135deg,var(--color-primary-800),var(--color-accent-700));color:#fff}.page-header__title,.page-header__subtitle{color:#fff;text-align:center}.page-header__title{font-size:var(--font-size-5xl);margin-bottom:var(--space-4)}.page-header__subtitle{font-size:var(--font-size-lg);max-width:600px;margin-inline:auto}
+    .page-breadcrumb{display:flex;justify-content:center;gap:var(--space-2);margin-bottom:var(--space-8);font-size:var(--font-size-sm)}.page-breadcrumb a{color:var(--color-neutral-300)}.page-breadcrumb a:hover{color:#fff}.page-breadcrumb__separator{color:var(--color-neutral-400)}.page-breadcrumb__current{font-weight:var(--font-weight-medium)}
+    .booking-page{padding-block:var(--space-12);min-height:80vh}
+    .booking-container{max-width:900px;margin-inline:auto;background:var(--color-surface);border-radius:var(--radius-2xl);border:1px solid var(--color-border-light);box-shadow:var(--shadow-xl);overflow:hidden}
+    .booking-header{padding:var(--space-8);background:linear-gradient(135deg,var(--color-primary-700),var(--color-accent-700));color:#fff;text-align:center}
+    .booking-header__title{font-size:var(--font-size-3xl);margin-bottom:var(--space-2)}
+    .booking-header__subtitle{font-size:var(--font-size-sm);opacity:0.9}
+    .booking-wizard{padding:var(--space-8)}
+    .booking-wizard__steps{display:flex;gap:var(--space-2);margin-bottom:var(--space-8);overflow-x:auto;padding-bottom:var(--space-2)}
+    .booking-wizard__step{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);background:transparent;border:none;border-radius:var(--radius-lg);cursor:pointer;flex:1;min-width:80px;transition:var(--transition-colors)}
+    .booking-wizard__step:hover{background:var(--color-bg-secondary)}
+    .booking-wizard__step--active{background:var(--color-warm-200)}
+    .booking-wizard__step-number{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);color:var(--color-text-secondary);background:var(--color-bg-tertiary);border-radius:var(--radius-full);transition:var(--transition-colors)}
+    .booking-wizard__step--active .booking-wizard__step-number{color:#fff;background:var(--color-primary-700)}
+    .booking-wizard__step-label{font-size:var(--font-size-xs);color:var(--color-text-secondary);text-align:center}
+    .booking-wizard__panel{display:none;animation:fadeIn 0.3s ease}
+    .booking-wizard__panel--active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .booking-step__title{font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-6);color:var(--color-text)}
+    .date-picker__fields{display:grid;gap:var(--space-4);grid-template-columns:1fr 1fr;margin-bottom:var(--space-6)}
+    .guests-selector{display:flex;gap:var(--space-6);margin-top:var(--space-6)}
+    .guests-selector__item{display:flex;flex-direction:column;gap:var(--space-2)}
+    .guests-selector__label{font-size:var(--font-size-sm);color:var(--color-text-secondary)}
+    .quantity-control{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);background:var(--color-bg-secondary);border-radius:var(--radius-lg)}
+    .quantity-control__btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:var(--font-size-lg);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);cursor:pointer}
+    .quantity-control__value{min-width:24px;text-align:center;font-weight:var(--font-weight-medium)}
+    .program-grid,.room-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-bottom:var(--space-6)}
+    .program-option,.room-option{padding:var(--space-5);border:2px solid var(--color-border);border-radius:var(--radius-xl);cursor:pointer;transition:var(--transition-colors)}
+    .program-option:hover,.room-option:hover{border-color:var(--color-accent-700)}
+    .program-option--selected,.room-option--selected{border-color:var(--color-primary-700);background:var(--color-warm-200)}
+    .program-option__title,.room-option__title{font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-2)}
+    .program-option__desc,.room-option__desc{font-size:var(--font-size-sm);color:var(--color-text-secondary)}
+    .booking-summary{padding:var(--space-6);background:var(--color-bg-secondary);border-radius:var(--radius-xl);margin-bottom:var(--space-6)}
+    .booking-summary__list{display:flex;flex-direction:column;gap:var(--space-3)}
+    .booking-summary__item{display:flex;justify-content:space-between;font-size:var(--font-size-sm)}
+    .booking-summary__total{display:flex;justify-content:space-between;align-items:center;padding-top:var(--space-4);border-top:2px solid var(--color-border);margin-top:var(--space-4)}
+    .booking-summary__price{font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);color:var(--color-primary-700)}
+    .booking-wizard__navigation{display:flex;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--color-border-light)}
+    .booking-terms{margin-top:var(--space-4)}
+    .checkbox-label{display:flex;align-items:flex-start;gap:var(--space-3);cursor:pointer;font-size:var(--font-size-sm);color:var(--color-text-secondary)}
+    .checkbox-label input[type="checkbox"]{width:20px;height:20px;accent-color:var(--color-primary-600)}
+    .benefits-bar{display:flex;justify-content:center;gap:var(--space-8);padding:var(--space-6);background:var(--color-bg-secondary);margin-top:var(--space-12);flex-wrap:wrap}
+    .benefit-item{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-sm)}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="page-header"><div class="container"><nav class="page-breadcrumb"><a href="index.html">Главная</a><span class="page-breadcrumb__separator">/</span><span class="page-breadcrumb__current">Бронирование</span></nav><h1 class="page-header__title">Онлайн бронирование</h1><p class="page-header__subtitle">Забронируйте путёвку за 5 минут</p></div></section>
+    <section class="booking-page"><div class="container">
+      <div class="booking-container">
+        <div class="booking-header">
+          <h2 class="booking-header__title">Оформление путёвки</h2>
+          <p class="booking-header__subtitle">Заполните форму бронирования</p>
+        </div>
+        <div class="booking-wizard">
+          <div class="booking-wizard__steps" role="tablist">
+            <button class="booking-wizard__step booking-wizard__step--active" data-step="1" aria-selected="true"><span class="booking-wizard__step-number">1</span><span class="booking-wizard__step-label">Даты</span></button>
+            <button class="booking-wizard__step" data-step="2" aria-selected="false"><span class="booking-wizard__step-number">2</span><span class="booking-wizard__step-label">Программа</span></button>
+            <button class="booking-wizard__step" data-step="3" aria-selected="false"><span class="booking-wizard__step-number">3</span><span class="booking-wizard__step-label">Номер</span></button>
+            <button class="booking-wizard__step" data-step="4" aria-selected="false"><span class="booking-wizard__step-number">4</span><span class="booking-wizard__step-label">Данные</span></button>
+            <button class="booking-wizard__step" data-step="5" aria-selected="false"><span class="booking-wizard__step-number">5</span><span class="booking-wizard__step-label">Итого</span></button>
+          </div>
+          <!-- Step 1 -->
+          <div class="booking-wizard__panel booking-wizard__panel--active" data-panel="1">
+            <h3 class="booking-step__title">Выберите даты заезда</h3>
+            <div class="date-picker__fields">
+              <div class="form-group"><label for="checkin" class="form-label">Дата заезда</label><input type="date" id="checkin" class="form-input" required></div>
+              <div class="form-group"><label for="checkout" class="form-label">Дата выезда</label><input type="date" id="checkout" class="form-input" required></div>
+            </div>
+            <div class="guests-selector">
+              <div class="guests-selector__item">
+                <span class="guests-selector__label">Взрослые</span>
+                <div class="quantity-control"><button class="quantity-control__btn" data-minus>-</button><span class="quantity-control__value">2</span><button class="quantity-control__btn" data-plus>+</button></div>
+              </div>
+              <div class="guests-selector__item">
+                <span class="guests-selector__label">Дети</span>
+                <div class="quantity-control"><button class="quantity-control__btn" data-minus>-</button><span class="quantity-control__value">0</span><button class="quantity-control__btn" data-plus>+</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="booking-wizard__panel" data-panel="2">
+            <h3 class="booking-step__title">Выберите программу</h3>
+            <div class="program-grid">
+              <div class="program-option" data-program="relax"><div class="program-option__title">Антистресс</div><div class="program-option__desc">7 дней, от 90 000 ₸</div></div>
+              <div class="program-option" data-program="health"><div class="program-option__title">Оздоровление</div><div class="program-option__desc">10 дней, от 120 000 ₸</div></div>
+              <div class="program-option" data-program="cardio"><div class="program-option__title">Здоровое сердце</div><div class="program-option__desc">14 дней, от 150 000 ₸</div></div>
+              <div class="program-option" data-program="ortho"><div class="program-option__title">Здоровые суставы</div><div class="program-option__desc">21 день, от 200 000 ₸</div></div>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="booking-wizard__panel" data-panel="3">
+            <h3 class="booking-step__title">Выберите номер</h3>
+            <div class="room-grid">
+              <div class="room-option" data-room="standard"><div class="room-option__title">Стандарт</div><div class="room-option__desc">28 м², от 25 000 ₸/ночь</div></div>
+              <div class="room-option" data-room="comfort"><div class="room-option__title">Комфорт</div><div class="room-option__desc">36 м², от 35 000 ₸/ночь</div></div>
+              <div class="room-option" data-room="lux"><div class="room-option__title">Люкс</div><div class="room-option__desc">52 м², от 55 000 ₸/ночь</div></div>
+              <div class="room-option" data-room="president"><div class="room-option__title">Президентский</div><div class="room-option__desc">85 м², от 95 000 ₸/ночь</div></div>
+            </div>
+          </div>
+          <!-- Step 4 -->
+          <div class="booking-wizard__panel" data-panel="4">
+            <h3 class="booking-step__title">Данные гостей</h3>
+            <form id="guest-form" novalidate>
+              <div class="form-group"><label for="guest-name" class="form-label">ФИО *</label><input type="text" id="guest-name" class="form-input" placeholder="Иванов Иван Иванович" required></div>
+              <div class="form-row" style="display:grid;gap:var(--space-4);grid-template-columns:1fr 1fr">
+                <div class="form-group"><label for="guest-phone" class="form-label">Телефон *</label><input type="tel" id="guest-phone" class="form-input" placeholder="+7 (___) ___-__-__" required></div>
+                <div class="form-group"><label for="guest-email" class="form-label">Email *</label><input type="email" id="guest-email" class="form-input" placeholder="example@mail.com" required></div>
+              </div>
+              <div class="form-group"><label for="guest-comment" class="form-label">Комментарий</label><textarea id="guest-comment" class="form-textarea" rows="3" placeholder="Пожелания по размещению..."></textarea></div>
+            </form>
+          </div>
+          <!-- Step 5 -->
+          <div class="booking-wizard__panel" data-panel="5">
+            <h3 class="booking-step__title">Подтверждение</h3>
+            <div class="booking-summary">
+              <div class="booking-summary__list">
+                <div class="booking-summary__item"><span>Даты:</span><strong data-summary="dates">-</strong></div>
+                <div class="booking-summary__item"><span>Гости:</span><strong data-summary="guests">-</strong></div>
+                <div class="booking-summary__item"><span>Программа:</span><strong data-summary="program">-</strong></div>
+                <div class="booking-summary__item"><span>Номер:</span><strong data-summary="room">-</strong></div>
+              </div>
+              <div class="booking-summary__total"><span class="booking-summary__label">Итого:</span><span class="booking-summary__price" data-summary="total">0 ₸</span></div>
+            </div>
+            <div class="booking-terms"><label class="checkbox-label"><input type="checkbox" id="terms" required><span class="checkbox-label__text">Я согласен с условиями обработки персональных данных *</span></label></div>
+          </div>
+          <!-- Navigation -->
+          <div class="booking-wizard__navigation">
+            <button class="btn btn--outline" data-prev disabled>Назад</button>
+            <button class="btn btn--primary" data-next>Далее</button>
+            <button class="btn btn--primary" data-submit hidden>Забронировать</button>
+          </div>
+        </div>
+      </div>
+    </div></section>
+    <div class="benefits-bar">
+      <div class="benefit-item">✅ Лучшая цена на сайте</div>
+      <div class="benefit-item">🔒 Безопасная оплата</div>
+      <div class="benefit-item">📧 Мгновенное подтверждение</div>
+      <div class="benefit-item">🔄 Бесплатная отмена</div>
+    </div>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer__grid">
+    <div class="footer__brand"><a href="index.html" class="footer__logo"><svg class="footer__logo-icon" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 4L4 14V34L24 44L44 34V14L24 4Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="footer__logo-text">Щучинск</span></a><p class="footer__tagline">Гармония природы и здоровья</p></div>
+    <div class="footer__nav"><h3 class="footer__title">Навигация</h3><ul class="footer__list"><li><a href="about.html">О санатории</a></li><li><a href="treatment.html">Лечение</a></li><li><a href="rooms.html">Проживание</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
+    <div class="footer__contacts"><h3 class="footer__title">Контакты</h3><ul class="footer__list"><li><a href="tel:+77163612345">+7 (71636) 1-23-45</a></li><li><a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a></li></ul></div>
+  </div></div></footer>
+  <script src="js/main-standalone.js" defer></script>
+  <script>
+    // Простая логика визарда
+    document.addEventListener('DOMContentLoaded', function() {
+      let currentStep = 1;
+      const totalSteps = 5;
+      const steps = document.querySelectorAll('.booking-wizard__step');
+      const panels = document.querySelectorAll('.booking-wizard__panel');
+      const prevBtn = document.querySelector('[data-prev]');
+      const nextBtn = document.querySelector('[data-next]');
+      const submitBtn = document.querySelector('[data-submit]');
+      
+      function updateStep(step) {
+        steps.forEach((s, i) => {
+          s.classList.toggle('booking-wizard__step--active', i + 1 === step);
+          s.setAttribute('aria-selected', i + 1 === step);
+        });
+        panels.forEach((p, i) => {
+          p.classList.toggle('booking-wizard__panel--active', i + 1 === step);
+        });
+        prevBtn.disabled = step === 1;
+        if (step === totalSteps) {
+          nextBtn.hidden = true;
+          submitBtn.hidden = false;
+          updateSummary();
+        } else {
+          nextBtn.hidden = false;
+          submitBtn.hidden = true;
+        }
+      }
+      
+      function updateSummary() {
+        const checkin = document.getElementById('checkin').value;
+        const checkout = document.getElementById('checkout').value;
+        document.querySelector('[data-summary="dates"]').textContent = checkin && checkout ? `${checkin} — ${checkout}` : '-';
+        document.querySelector('[data-summary="guests"]').textContent = '2 взр.';
+        document.querySelector('[data-summary="program"]').textContent = 'Оздоровление';
+        document.querySelector('[data-summary="room"]').textContent = 'Стандарт';
+        document.querySelector('[data-summary="total"]').textContent = '150 000 ₸';
+      }
+      
+      prevBtn.addEventListener('click', () => { if (currentStep > 1) { currentStep--; updateStep(currentStep); } });
+      nextBtn.addEventListener('click', () => { if (currentStep < totalSteps) { currentStep++; updateStep(currentStep); } });
+      submitBtn.addEventListener('click', () => { alert('Спасибо за бронирование! Мы свяжемся с вами.'); });
+      
+      // Quantity controls
+      document.querySelectorAll('.quantity-control').forEach(control => {
+        const valueEl = control.querySelector('.quantity-control__value');
+        control.querySelector('[data-minus]')?.addEventListener('click', () => {
+          let val = parseInt(valueEl.textContent);
+          if (val > 0) valueEl.textContent = val - 1;
+        });
+        control.querySelector('[data-plus]')?.addEventListener('click', () => {
+          valueEl.textContent = parseInt(valueEl.textContent) + 1;
+        });
+      });
+      
+      // Program/Room selection
+      document.querySelectorAll('.program-option, .room-option').forEach(opt => {
+        opt.addEventListener('click', function() {
+          this.parentElement.querySelectorAll('.program-option, .room-option').forEach(o => o.classList.remove('program-option--selected', 'room-option--selected'));
+          this.classList.add('program-option--selected', 'room-option--selected');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

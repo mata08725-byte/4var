@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лечение и программы | Санаторий Щучинск</title>
+  <meta name="description" content="120+ программ лечения: кардиология, неврология, ортопедия, реабилитация. Современные методы лечения в санатории Щучинск.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  
+  <!-- Critical CSS -->
+  <style>
+    :root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0}
+    body.loaded{opacity:1}
+  </style>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  
+  <style>
+    .page-header {
+      padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-12);
+      background: linear-gradient(135deg, var(--color-primary-800), var(--color-primary-600));
+      color: var(--color-neutral-0);
+    }
+    .page-header__title, .page-header__subtitle { color: var(--color-neutral-0); text-align: center; }
+    .page-header__title { font-size: var(--font-size-5xl); margin-bottom: var(--space-4); }
+    .page-header__subtitle { font-size: var(--font-size-lg); max-width: 600px; margin-inline: auto; }
+    .page-breadcrumb { display: flex; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-8); font-size: var(--font-size-sm); }
+    .page-breadcrumb a { color: var(--color-neutral-300); }
+    .page-breadcrumb a:hover { color: var(--color-neutral-0); }
+    .page-breadcrumb__separator { color: var(--color-neutral-400); }
+    .page-breadcrumb__current { color: var(--color-neutral-0); font-weight: var(--font-weight-medium); }
+    
+    .programs-intro { padding-block: var(--space-12); background: var(--color-bg-secondary); }
+    .programs-intro__grid { display: grid; gap: var(--space-8); }
+    @media (min-width: 768px) { .programs-intro__grid { grid-template-columns: repeat(3, 1fr); } }
+    
+    .intro-card {
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      text-align: center;
+    }
+    .intro-card__icon {
+      width: 60px; height: 60px; margin-inline: auto; margin-bottom: var(--space-4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-accent-700); background: var(--color-warm-200); border-radius: var(--radius-full);
+    }
+    .intro-card__title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+    .intro-card__desc { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin: 0; }
+    
+    .programs-catalog { padding-block: var(--space-16); }
+    .programs-catalog__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-10); }
+    .filter-btn {
+      padding: var(--space-2) var(--space-5);
+      font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary); background: var(--color-bg-secondary);
+      border: 1px solid transparent; border-radius: var(--radius-full); cursor: pointer; transition: var(--transition-colors);
+    }
+    .filter-btn:hover { color: var(--color-text); background: var(--color-warm-200); }
+    .filter-btn--active { color: var(--color-neutral-0); background: var(--color-primary-700); }
+    
+    .programs-grid { display: grid; gap: var(--space-8); }
+    @media (min-width: 640px) { .programs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .programs-grid { grid-template-columns: repeat(3, 1fr); } }
+    
+    .program-card {
+      background: var(--color-surface); border-radius: var(--radius-2xl); overflow: hidden;
+      border: 1px solid var(--color-border-light); box-shadow: var(--shadow-md);
+      transition: var(--transition-transform), var(--transition-shadow); display: flex; flex-direction: column;
+    }
+    .program-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); }
+    .program-card__image { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--color-bg-secondary); }
+    .program-card__image img { width: 100%; height: 100%; object-fit: cover; }
+    .program-card__badge {
+      position: absolute; top: var(--space-4); left: var(--space-4);
+      padding: var(--space-1) var(--space-3); background: var(--color-accent-700);
+      color: var(--color-neutral-0); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); border-radius: var(--radius-full);
+    }
+    .program-card__content { padding: var(--space-6); display: flex; flex-direction: column; flex: 1; }
+    .program-card__header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-3); }
+    .program-card__title { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin: 0; }
+    .program-card__duration { display: flex; align-items: center; gap: var(--space-1); font-size: var(--font-size-sm); color: var(--color-text-tertiary); }
+    .program-card__description { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+    .program-card__features { list-style: none; margin-bottom: var(--space-5); flex: 1; }
+    .program-card__features li { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); margin-bottom: var(--space-2); }
+    .program-card__features li::before { content: '✓'; color: var(--color-accent-700); font-weight: var(--font-weight-bold); }
+    .program-card__footer { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-4); border-top: 1px solid var(--color-border-light); }
+    .program-card__price { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-primary-700); }
+    
+    .programs-cta { text-align: center; margin-top: var(--space-12); }
+    
+    .services-section { padding-block: var(--space-16); background: var(--color-bg-secondary); }
+    .services-grid { display: grid; gap: var(--space-6); }
+    @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+    
+    .service-item {
+      padding: var(--space-6); background: var(--color-surface); border-radius: var(--radius-xl);
+      text-align: center; transition: var(--transition-transform);
+    }
+    .service-item:hover { transform: translateY(-4px); }
+    .service-item__icon {
+      width: 64px; height: 64px; margin-inline: auto; margin-bottom: var(--space-4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-accent-700); background: var(--color-warm-200); border-radius: var(--radius-xl);
+    }
+    .service-item__title { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+    .service-item__desc { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin: 0; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link" aria-current="page">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link mobile-nav__link--active">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="page-breadcrumb">
+          <a href="index.html">Главная</a>
+          <span class="page-breadcrumb__separator">/</span>
+          <span class="page-breadcrumb__current">Лечение</span>
+        </nav>
+        <h1 class="page-header__title">Программы лечения</h1>
+        <p class="page-header__subtitle">Индивидуальные программы для достижения ваших целей здоровья</p>
+      </div>
+    </section>
+
+    <section class="programs-intro">
+      <div class="container">
+        <div class="programs-intro__grid">
+          <article class="intro-card">
+            <div class="intro-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M16 8V16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="intro-card__title">120+ программ</h3>
+            <p class="intro-card__desc">Разнообразные программы лечения и оздоровления</p>
+          </article>
+          <article class="intro-card">
+            <div class="intro-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4L4 14V30L16 36L28 30V14L16 4Z" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="20" r="6" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3 class="intro-card__title">50+ врачей</h3>
+            <p class="intro-card__desc">Специалисты высшей категории</p>
+          </article>
+          <article class="intro-card">
+            <div class="intro-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 12H22M10 18H22M10 24H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="intro-card__title">Лицензии</h3>
+            <p class="intro-card__desc">Все услуги сертифицированы</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs-catalog">
+      <div class="container">
+        <div class="programs-catalog__filters">
+          <button class="filter-btn filter-btn--active" data-filter="all">Все программы</button>
+          <button class="filter-btn" data-filter="cardio">Кардиология</button>
+          <button class="filter-btn" data-filter="neuro">Неврология</button>
+          <button class="filter-btn" data-filter="ortho">Ортопедия</button>
+          <button class="filter-btn" data-filter="relax">Релакс</button>
+          <button class="filter-btn" data-filter="detox">Детокс</button>
+        </div>
+
+        <div class="programs-grid">
+          <article class="program-card" data-category="cardio">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%231a4d3e' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EКардиология%3C/text%3E%3C/svg%3E" alt="Здоровое сердце" loading="lazy">
+              <div class="program-card__badge">Популярная</div>
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровое сердце</h3>
+                <span class="program-card__duration">📅 14 дней</span>
+              </div>
+              <p class="program-card__description">Комплексная программа диагностики и лечения сердечно-сосудистых заболеваний</p>
+              <ul class="program-card__features">
+                <li>Консультация кардиолога</li>
+                <li>ЭКГ и Холтер-мониторинг</li>
+                <li>Лечебная физкультура</li>
+                <li>Бальнеотерапия</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 150 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card" data-category="neuro">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%232d9d78' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EНеврология%3C/text%3E%3C/svg%3E" alt="Здоровая нервная система" loading="lazy">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровая нервная система</h3>
+                <span class="program-card__duration">📅 10 дней</span>
+              </div>
+              <p class="program-card__description">Восстановление после стресса, лечение неврологических расстройств</p>
+              <ul class="program-card__features">
+                <li>Консультация невролога</li>
+                <li>Массаж шейно-воротниковой зоны</li>
+                <li>Ароматерапия</li>
+                <li>СПА-ритуалы</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 120 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card" data-category="ortho">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23c9a96a' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EОртопедия%3C/text%3E%3C/svg%3E" alt="Здоровые суставы" loading="lazy">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровые суставы</h3>
+                <span class="program-card__duration">📅 21 день</span>
+              </div>
+              <p class="program-card__description">Лечение заболеваний опорно-двигательного аппарата</p>
+              <ul class="program-card__features">
+                <li>Консультация ортопеда</li>
+                <li>Лечебная гимнастика</li>
+                <li>Грязелечение</li>
+                <li>Физиотерапия</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 200 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card" data-category="relax">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%234a9dc9' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EРелакс%3C/text%3E%3C/svg%3E" alt="Антистресс" loading="lazy">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Антистресс</h3>
+                <span class="program-card__duration">📅 7 дней</span>
+              </div>
+              <p class="program-card__description">Полное расслабление и восстановление эмоционального баланса</p>
+              <ul class="program-card__features">
+                <li>СПА-программа</li>
+                <li>Массаж всего тела</li>
+                <li>Йога и медитация</li>
+                <li>Психологическая разгрузка</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 90 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card" data-category="detox">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23a8d8c8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='24'%3EДетокс%3C/text%3E%3C/svg%3E" alt="Очищение организма" loading="lazy">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Очищение организма</h3>
+                <span class="program-card__duration">📅 10 дней</span>
+              </div>
+              <p class="program-card__description">Комплексная программа детоксикации и очищения</p>
+              <ul class="program-card__features">
+                <li>Диагностика</li>
+                <li>Очищение кишечника</li>
+                <li>Лимфодренаж</li>
+                <li>Диетическое питание</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 130 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card" data-category="cardio">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23236352' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EРеабилитация%3C/text%3E%3C/svg%3E" alt="Послеинфарктная реабилитация" loading="lazy">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Послеинфарктная реабилитация</h3>
+                <span class="program-card__duration">📅 21 день</span>
+              </div>
+              <p class="program-card__description">Восстановление после перенесённого инфаркта</p>
+              <ul class="program-card__features">
+                <li>Наблюдение кардиолога</li>
+                <li>Дозированные нагрузки</li>
+                <li>Медикаментозная терапия</li>
+                <li>Диетотерапия</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 220 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary btn--sm">Забронировать</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="programs-cta">
+          <a href="booking.html" class="btn btn--primary btn--lg">Подобрать программу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Медицинские услуги</h2>
+          <p class="section-subtitle">Полный спектр диагностических и лечебных процедур</p>
+        </header>
+        <div class="services-grid">
+          <div class="service-item">
+            <div class="service-item__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 12H22" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-item__title">Диагностика</h3>
+            <p class="service-item__desc">Полное обследование</p>
+          </div>
+          <div class="service-item">
+            <div class="service-item__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2"/><path d="M16 10V16L20 18" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-item__title">Физиотерапия</h3>
+            <p class="service-item__desc">Современные методы</p>
+          </div>
+          <div class="service-item">
+            <div class="service-item__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4L4 14V28L16 32L28 28V14L16 4Z" stroke="currentColor" stroke-width="2"/><path d="M16 12V20" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-item__title">Массаж</h3>
+            <p class="service-item__desc">Все виды массажа</p>
+          </div>
+          <div class="service-item">
+            <div class="service-item__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M10 16C10 16 13 20 16 20C19 20 22 16 22 16" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3 class="service-item__title">СПА</h3>
+            <p class="service-item__desc">Релакс процедуры</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+            <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+            <span class="footer__logo-text">Щучинск</span>
+          </a>
+          <p class="footer__tagline">Гармония природы и здоровья</p>
+        </div>
+        <div class="footer__nav">
+          <h3 class="footer__title">Навигация</h3>
+          <ul class="footer__list">
+            <li><a href="about.html">О санатории</a></li>
+            <li><a href="treatment.html">Лечение</a></li>
+            <li><a href="rooms.html">Проживание</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__contacts">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="footer__list">
+            <li><a href="tel:+77163612345">+7 (71636) 1-23-45</a></li>
+            <li><a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main-standalone.js" defer></script>
+  
+  <style>
+    .header__logo-img, .footer__logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+    .header__logo, .footer__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  </style>
+</body>
+</html>

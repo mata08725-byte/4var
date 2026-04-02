@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Санаторий Щучинск | Официальный сайт — Лечение, отдых и премиальный сервис</title>
+  <meta name="description" content="Официальный сайт санатория Щучинск. Современные медицинские программы, премиальный сервис, природные факторы озера Щучье и сосновых боров.">
+  <meta name="keywords" content="санаторий Щучинск, лечение Казахстан, озеро Щучье, санаторно-курортное лечение">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Санаторий Щучинск | Официальный сайт">
+  <meta property="og:description" content="Современные медицинские программы и премиальный сервис">
+  <meta property="og:url" content="https://shchuchinsk-sanatorium.kz">
+  <meta property="og:site_name" content="Санаторий Щучинск">
+  <meta property="og:image" content="assets/images/logo.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Critical CSS -->
+  <style>
+    :root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,-apple-system,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{color-scheme:light dark;scroll-behavior:smooth}
+    body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0;transition:opacity 0.3s ease}
+    body.loaded{opacity:1}
+    .skip-link{position:absolute;top:-40px;left:0;background:var(--color-primary);color:#fff;padding:8px 16px;z-index:1000}
+    .skip-link:focus{top:0}
+    /* Enhanced Hero Background */
+    .hero__bg{background:linear-gradient(135deg,#f5f0e6 0%,#e8f4f0 50%,#e8dcc8 100%);position:absolute;inset:0;z-index:-2}
+    .hero__gradient-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,77,62,0.03) 0%,transparent 50%,rgba(45,157,120,0.05) 100%);z-index:-1}
+    /* Decorative Elements */
+    .hero__decoration{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .hero__blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.5;animation:float 20s ease-in-out infinite}
+    .hero__blob--1{width:400px;height:400px;background:rgba(45,157,120,0.15);top:-100px;right:-100px;animation-delay:0s}
+    .hero__blob--2{width:300px;height:300px;background:rgba(26,77,62,0.1);bottom:-50px;left:-50px;animation-delay:-5s}
+    .hero__blob--3{width:200px;height:200px;background:rgba(201,169,106,0.2);top:50%;left:50%;animation-delay:-10s}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(20px,-30px) scale(1.05)}50%{transform:translate(-10px,20px) scale(0.95)}75%{transform:translate(30px,10px) scale(1.02)}}
+    /* Leaf Pattern */
+    .hero__pattern{position:absolute;inset:0;background-image:radial-gradient(rgba(26,77,62,0.06) 1px,transparent 1px);background-size:40px 40px;opacity:0.5;z-index:-1}
+  </style>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+      
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+        
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" data-section="hero" aria-label="Главный экран">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__pattern"></div>
+        <div class="hero__decoration">
+          <div class="hero__blob hero__blob--1"></div>
+          <div class="hero__blob hero__blob--2"></div>
+          <div class="hero__blob hero__blob--3"></div>
+        </div>
+        <div class="hero__gradient-overlay"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            <span class="hero__title-line">Санаторий Щучинск</span>
+            <span class="hero__title-subtitle">Гармония природы и здоровья</span>
+          </h1>
+          <p class="hero__description">
+            Современные медицинские программы в окружении озера Щучье и вековых сосновых боров.
+            Премиальный сервис для вашего восстановления.
+          </p>
+
+          <div class="hero__actions">
+            <a href="booking.html" class="btn btn--primary btn--lg hero__btn-glow">
+              <span>Подобрать программу</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="about.html" class="btn btn--outline btn--lg">
+              <span>О санатории</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="hero__stats">
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="50">0</span>
+              <span class="stat-item__label">лет опыта</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="120">0</span>
+              <span class="stat-item__label">программ лечения</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="98">0</span>
+              <span class="stat-item__label">% довольных гостей</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Quick Booking Form -->
+        <div class="hero__booking quick-booking" data-quick-booking>
+          <h2 class="quick-booking__title">Быстрый подбор программы</h2>
+          <form class="quick-booking__form" novalidate>
+            <div class="form-group">
+              <label for="qb-purpose" class="form-label">Цель визита</label>
+              <select id="qb-purpose" class="form-select" required>
+                <option value="">Выберите цель</option>
+                <option value="relax">Отдых и расслабление</option>
+                <option value="health">Оздоровление</option>
+                <option value="treatment">Лечение</option>
+                <option value="rehab">Реабилитация</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="qb-duration" class="form-label">Длительность</label>
+              <select id="qb-duration" class="form-select" required>
+                <option value="">Выберите срок</option>
+                <option value="3-5">3-5 дней</option>
+                <option value="7-10">7-10 дней</option>
+                <option value="14-21">14-21 день</option>
+                <option value="21+">21+ дней</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Показать программы</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <div class="scroll-indicator">
+          <div class="scroll-indicator__wheel"></div>
+        </div>
+        <span>Листайте вниз</span>
+      </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages section" id="advantages" aria-labelledby="advantages-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="advantages-title" class="section-title">Почему выбирают нас</h2>
+          <p class="section-subtitle">Уникальное сочетание природных факторов и современных медицинских технологий</p>
+        </header>
+
+        <div class="advantages__grid advantages-grid">
+          <article class="advantages-grid__item advantage-card reveal" data-tilt>
+            <div class="advantage-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M20 10V20L28 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Современное оборудование</h3>
+            <p class="advantage-card__description">Диагностические и лечебные аппараты экспертного класса для точной постановки диагноза</p>
+            <a href="treatment.html" class="advantage-card__link">Подробнее →</a>
+          </article>
+
+          <article class="advantages-grid__item advantage-card reveal" data-tilt>
+            <div class="advantage-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4L4 12V28L20 36L36 28V12L20 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M20 14V26M12 20H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Квалифицированные врачи</h3>
+            <p class="advantage-card__description">Специалисты высшей категории с опытом работы от 10 лет</p>
+            <a href="about.html" class="advantage-card__link">Наши врачи →</a>
+          </article>
+
+          <article class="advantages-grid__item advantage-card reveal" data-tilt>
+            <div class="advantage-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M20 8C14 8 10 14 10 20C10 26 14 32 20 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Природные факторы</h3>
+            <p class="advantage-card__description">Уникальный микроклимат, чистейший воздух соснового бора и озеро Щучье</p>
+            <a href="gallery.html" class="advantage-card__link">Фото территории →</a>
+          </article>
+
+          <article class="advantages-grid__item advantage-card reveal" data-tilt>
+            <div class="advantage-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M16 20L20 24L28 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="advantage-card__title">Премиальный сервис</h3>
+            <p class="advantage-card__description">Индивидуальный подход, комфортабельные номера и ресторанное питание</p>
+            <a href="rooms.html" class="advantage-card__link">Номера →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatment Programs Preview -->
+    <section class="treatment section" id="treatment" aria-labelledby="treatment-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="treatment-title" class="section-title">Программы лечения</h2>
+          <p class="section-subtitle">Индивидуальные программы для достижения ваших целей здоровья</p>
+        </header>
+        
+        <!-- Filters -->
+        <div class="treatment__filters" role="toolbar" aria-label="Фильтры программ">
+          <button class="filter-btn filter-btn--active" data-filter="all">Все программы</button>
+          <button class="filter-btn" data-filter="cardio">Кардиология</button>
+          <button class="filter-btn" data-filter="neuro">Неврология</button>
+          <button class="filter-btn" data-filter="ortho">Ортопедия</button>
+          <button class="filter-btn" data-filter="relax">Релакс</button>
+        </div>
+        
+        <!-- Programs Grid -->
+        <div class="treatment__grid programs-grid">
+          <article class="programs-grid__item program-card" data-category="cardio">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%231a4d3e' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EКардиология%3C/text%3E%3C/svg%3E" alt="Здоровое сердце" loading="lazy" width="400" height="300">
+              <div class="program-card__badge">Популярная</div>
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровое сердце</h3>
+                <span class="program-card__duration">📅 14 дней</span>
+              </div>
+              <p class="program-card__description">Комплексная программа диагностики и лечения сердечно-сосудистых заболеваний</p>
+              <ul class="program-card__features">
+                <li>Консультация кардиолога</li>
+                <li>ЭКГ и Холтер-мониторинг</li>
+                <li>Лечебная физкультура</li>
+                <li>Бальнеотерапия</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 150 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary">Забронировать</a>
+              </div>
+            </div>
+          </article>
+          
+          <article class="programs-grid__item program-card" data-category="neuro">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%232d9d78' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EНеврология%3C/text%3E%3C/svg%3E" alt="Здоровая нервная система" loading="lazy" width="400" height="300">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровая нервная система</h3>
+                <span class="program-card__duration">📅 10 дней</span>
+              </div>
+              <p class="program-card__description">Восстановление после стресса, лечение неврологических расстройств</p>
+              <ul class="program-card__features">
+                <li>Консультация невролога</li>
+                <li>Массаж шейно-воротниковой зоны</li>
+                <li>Ароматерапия</li>
+                <li>СПА-ритуалы</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 120 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary">Забронировать</a>
+              </div>
+            </div>
+          </article>
+          
+          <article class="programs-grid__item program-card" data-category="ortho">
+            <div class="program-card__image">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23c9a96a' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EОртопедия%3C/text%3E%3C/svg%3E" alt="Здоровые суставы" loading="lazy" width="400" height="300">
+            </div>
+            <div class="program-card__content">
+              <div class="program-card__header">
+                <h3 class="program-card__title">Здоровые суставы</h3>
+                <span class="program-card__duration">📅 21 день</span>
+              </div>
+              <p class="program-card__description">Лечение заболеваний опорно-двигательного аппарата</p>
+              <ul class="program-card__features">
+                <li>Консультация ортопеда</li>
+                <li>Лечебная гимнастика</li>
+                <li>Грязелечение</li>
+                <li>Физиотерапия</li>
+              </ul>
+              <div class="program-card__footer">
+                <span class="program-card__price">от 200 000 ₸</span>
+                <a href="booking.html" class="btn btn--primary">Забронировать</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        
+        <div class="treatment__cta">
+          <a href="treatment.html" class="btn btn--outline btn--lg">Все программы</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Preview -->
+    <section class="rooms section" id="rooms" aria-labelledby="rooms-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="rooms-title" class="section-title">Проживание</h2>
+          <p class="section-subtitle">Комфортабельные номера различных категорий</p>
+        </header>
+        
+        <div class="rooms__slider-wrapper">
+          <div class="rooms-slider" data-swiper>
+            <div class="swiper-wrapper">
+              <div class="rooms-slider__slide room-card" data-room-id="1">
+                <div class="room-card__image">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23f5f0e6' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='28'%3EСтандарт%3C/text%3E%3C/svg%3E" alt="Номер Стандарт" loading="lazy" width="500" height="350">
+                </div>
+                <div class="room-card__content">
+                  <div class="room-card__header">
+                    <h3 class="room-card__title">Стандарт</h3>
+                    <span class="room-card__area">28 м²</span>
+                  </div>
+                  <ul class="room-card__amenities">
+                    <li>🛏️ Двухместное размещение</li>
+                    <li>📺 TV, Wi-Fi</li>
+                    <li>❄️ Кондиционер</li>
+                    <li>🍽️ Завтрак включён</li>
+                  </ul>
+                  <div class="room-card__footer">
+                    <span class="room-card__price">от 25 000 ₸ / ночь</span>
+                    <a href="booking.html" class="btn btn--primary">Выбрать</a>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="rooms-slider__slide room-card" data-room-id="2">
+                <div class="room-card__image">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23e8dcc8' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='28'%3EКомфорт%3C/text%3E%3C/svg%3E" alt="Номер Комфорт" loading="lazy" width="500" height="350">
+                </div>
+                <div class="room-card__content">
+                  <div class="room-card__header">
+                    <h3 class="room-card__title">Комфорт</h3>
+                    <span class="room-card__area">36 м²</span>
+                  </div>
+                  <ul class="room-card__amenities">
+                    <li>🛏️ Двухместное размещение</li>
+                    <li>📺 TV, Wi-Fi, мини-бар</li>
+                    <li>❄️ Кондиционер</li>
+                    <li>🍽️ Полупансион</li>
+                  </ul>
+                  <div class="room-card__footer">
+                    <span class="room-card__price">от 35 000 ₸ / ночь</span>
+                    <a href="booking.html" class="btn btn--primary">Выбрать</a>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="rooms-slider__slide room-card" data-room-id="3">
+                <div class="room-card__image">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 350'%3E%3Crect fill='%23c9a96a' width='500' height='350'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='28'%3EЛюкс%3C/text%3E%3C/svg%3E" alt="Номер Люкс" loading="lazy" width="500" height="350">
+                </div>
+                <div class="room-card__content">
+                  <div class="room-card__header">
+                    <h3 class="room-card__title">Люкс</h3>
+                    <span class="room-card__area">52 м²</span>
+                  </div>
+                  <ul class="room-card__amenities">
+                    <li>👨‍👩‍👧‍👦 До 4 человек</li>
+                    <li>📺 TV, Wi-Fi, мини-бар, балкон</li>
+                    <li>❄️ Кондиционер</li>
+                    <li>🍽️ Полный пансион</li>
+                  </ul>
+                  <div class="room-card__footer">
+                    <span class="room-card__price">от 55 000 ₸ / ночь</span>
+                    <a href="booking.html" class="btn btn--primary">Выбрать</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="rooms-slider__nav">
+              <button class="rooms-slider__btn rooms-slider__btn--prev" aria-label="Предыдущий слайд">←</button>
+              <button class="rooms-slider__btn rooms-slider__btn--next" aria-label="Следующий слайд">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="rooms__cta">
+          <a href="rooms.html" class="btn btn--outline btn--lg">Все номера</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotions Preview -->
+    <section class="promotions section" id="promotions" aria-labelledby="promotions-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="promotions-title" class="section-title">Акции и скидки</h2>
+          <p class="section-subtitle">Выгодные предложения для вашего отдыха</p>
+        </header>
+        
+        <div class="promotions__grid">
+          <article class="promotion-card promotion-card--featured">
+            <div class="promotion-card__badge">Выгодно</div>
+            <div class="promotion-card__content">
+              <div class="promotion-card__header">
+                <h3 class="promotion-card__title">Раннее бронирование</h3>
+                <span class="promotion-card__discount">-20%</span>
+              </div>
+              <p class="promotion-card__description">Скидка 20% при бронировании за 30 дней до заезда</p>
+              <ul class="promotion-card__conditions">
+                <li>✓ Бронирование за 30 дней</li>
+                <li>✓ Программа от 14 дней</li>
+                <li>✓ Любая категория номера</li>
+              </ul>
+              <div class="promotion-card__footer">
+                <span class="promotion-card__deadline">До 31 декабря 2025</span>
+                <a href="booking.html" class="btn btn--primary">Воспользоваться</a>
+              </div>
+            </div>
+          </article>
+          
+          <article class="promotion-card">
+            <div class="promotion-card__content">
+              <div class="promotion-card__header">
+                <h3 class="promotion-card__title">Семейный пакет</h3>
+                <span class="promotion-card__discount">-15%</span>
+              </div>
+              <p class="promotion-card__description">Скидка 15% при размещении семьи с детьми</p>
+              <ul class="promotion-card__conditions">
+                <li>✓ Дети до 7 лет бесплатно</li>
+                <li>✓ Детское меню включено</li>
+              </ul>
+              <div class="promotion-card__footer">
+                <span class="promotion-card__deadline">Круглогодично</span>
+                <a href="booking.html" class="btn btn--outline">Подробнее</a>
+              </div>
+            </div>
+          </article>
+          
+          <article class="promotion-card">
+            <div class="promotion-card__content">
+              <div class="promotion-card__header">
+                <h3 class="promotion-card__title">Долгосрочное лечение</h3>
+                <span class="promotion-card__discount">-25%</span>
+              </div>
+              <p class="promotion-card__description">Скидка 25% при покупке программы от 21 дня</p>
+              <ul class="promotion-card__conditions">
+                <li>✓ Расширенная диагностика</li>
+                <li>✓ Персональный куратор</li>
+              </ul>
+              <div class="promotion-card__footer">
+                <span class="promotion-card__deadline">Круглогодично</span>
+                <a href="booking.html" class="btn btn--outline">Подробнее</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        
+        <div class="promotions__cta">
+          <a href="booking.html" class="btn btn--outline btn--lg">Все акции</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Preview -->
+    <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="reviews-title" class="section-title">Отзывы гостей</h2>
+          <p class="section-subtitle">Реальные истории людей, которые уже посетили наш санаторий</p>
+        </header>
+        
+        <div class="reviews__grid reviews-grid">
+          <article class="reviews-grid__item review-card">
+            <div class="review-card__header">
+              <div class="review-card__avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e8dcc8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='40'%3EА%3C/text%3E%3C/svg%3E" alt="Анна К." loading="lazy" width="60" height="60">
+              </div>
+              <div class="review-card__meta">
+                <h4 class="review-card__name">Анна К.</h4>
+                <span class="review-card__date">15 января 2025</span>
+              </div>
+              <div class="review-card__rating" aria-label="Рейтинг: 5 из 5">⭐⭐⭐⭐⭐</div>
+            </div>
+            <blockquote class="review-card__content">
+              <p>Превосходный санаторий! Проходила программу по лечению суставов. Врачи очень грамотные, оборудование современное. Особенно понравился бассейн с минеральной водой.</p>
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__program">Программа: Здоровые суставы</span>
+            </div>
+          </article>
+          
+          <article class="reviews-grid__item review-card">
+            <div class="review-card__header">
+              <div class="review-card__avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23c9a96a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='40'%3EМ%3C/text%3E%3C/svg%3E" alt="Михаил Т." loading="lazy" width="60" height="60">
+              </div>
+              <div class="review-card__meta">
+                <h4 class="review-card__name">Михаил Т.</h4>
+                <span class="review-card__date">8 января 2025</span>
+              </div>
+              <div class="review-card__rating" aria-label="Рейтинг: 5 из 5">⭐⭐⭐⭐⭐</div>
+            </div>
+            <blockquote class="review-card__content">
+              <p>Отдыхали с семьёй в новогодние праздники. Дети в восторге от анимации, а мы с женой наконец-то выспались. Питание отличное, есть диетическое меню.</p>
+            </blockquote>
+            <div class="review-card__footer">
+              <span class="review-card__program">Программа: Семейный отдых</span>
+            </div>
+          </article>
+        </div>
+        
+        <div class="reviews__cta">
+          <a href="#all-reviews" class="btn btn--outline">Все отзывы</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section" style="background: linear-gradient(135deg, var(--color-primary-800), var(--color-accent-700)); text-align: center; color: #fff;">
+      <div class="container">
+        <h2 class="section-title" style="color: #fff; margin-bottom: var(--space-4);">Готовы к отдыху?</h2>
+        <p class="section-subtitle" style="color: var(--color-neutral-300); max-width: 600px; margin-inline: auto; margin-bottom: var(--space-8);">Забронируйте путёвку прямо сейчас и получите скидку 20% при раннем бронировании</p>
+        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+          <a href="booking.html" class="btn btn--primary btn--lg" style="background: #fff; color: var(--color-primary-800);">Забронировать</a>
+          <a href="contacts.html" class="btn btn--outline btn--lg" style="border-color: #fff; color: #fff;">Контакты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+            <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="80" height="80">
+            <span class="footer__logo-text">Щучинск</span>
+          </a>
+          <p class="footer__tagline">Гармония природы и здоровья</p>
+          <p class="footer__copyright">© 2025 Санаторий Щучинск. Все права защищены.</p>
+        </div>
+        
+        <div class="footer__nav">
+          <h3 id="footer-title" class="footer__title">Навигация</h3>
+          <ul class="footer__list">
+            <li><a href="about.html">О санатории</a></li>
+            <li><a href="treatment.html">Лечение</a></li>
+            <li><a href="rooms.html">Проживание</a></li>
+            <li><a href="nutrition.html">Питание</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__contacts">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="footer__list footer__list--contacts">
+            <li><a href="tel:+77163612345">+7 (71636) 1-23-45</a></li>
+            <li><a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a></li>
+            <li>Казахстан, Акмолинская область, г. Щучинск, ул. Курортная, 1</li>
+          </ul>
+        </div>
+        
+        <div class="footer__legal">
+          <h3 class="footer__title">Документы</h3>
+          <ul class="footer__list">
+            <li><a href="#license">Лицензия</a></li>
+            <li><a href="#terms">Условия использования</a></li>
+            <li><a href="#privacy">Политика конфиденциальности</a></li>
+            <li><a href="#cookies">Политика cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p class="footer__disclaimer">Информация на сайте не является публичной офертой. Имеются противопоказания, необходима консультация специалиста.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main-standalone.js" defer></script>
+  
+  <!-- Logo Styles -->
+  <style>
+    .header__logo-img, .footer__logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    .header__logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-3);
+      height: 100%;
+    }
+
+    .header__logo-text {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      white-space: nowrap;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .header__container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      gap: var(--space-8);
+    }
+
+    .header__logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-3);
+      height: 100%;
+      margin-right: 50px;
+    }
+
+    .header__nav {
+      display: none;
+      height: 100%;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .header__nav {
+        display: flex;
+      }
+    }
+
+    .header__nav-list {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-list__item {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-list__link {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      height: 100%;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .header__logo-img, .footer__logo-img {
+        width: 80px;
+        height: 80px;
+      }
+      .header__logo {
+        height: 40px;
+      }
+      .header__logo-text {
+        font-size: var(--font-size-base);
+      }
+    }
+
+    .footer__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .advantage-card__link {
+      display: inline-block;
+      margin-top: var(--space-3);
+      color: var(--color-accent-700);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      text-decoration: none;
+    }
+
+    .advantage-card__link:hover {
+      text-decoration: underline;
+    }
+
+    .promotions__cta, .rooms__cta, .reviews__cta {
+      text-align: center;
+      margin-top: var(--space-10);
+    }
+
+    /* ============================================
+     * ENHANCED HERO STYLES
+     * ============================================ */
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-warm-200);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-primary-700);
+      margin-bottom: var(--space-6);
+      border: 1px solid rgba(45, 157, 120, 0.2);
+    }
+
+    .hero__badge-icon {
+      font-size: var(--font-size-base);
+    }
+
+    .hero__btn-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__btn-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .hero__stats {
+      display: flex;
+      gap: var(--space-8);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-4) var(--space-5);
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border-light);
+      min-width: 120px;
+    }
+
+    .stat-item__value {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      background: linear-gradient(135deg, var(--color-primary-700), var(--color-accent-700));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-item__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* Enhanced Quick Booking */
+    .quick-booking {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-booking::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary-700), var(--color-accent-700), var(--color-warm-500));
+    }
+
+    /* Enhanced Advantage Cards */
+    .advantage-card {
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .advantage-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--color-primary-700), var(--color-accent-700), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .advantage-card:hover::before {
+      opacity: 1;
+    }
+
+    .advantage-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .advantage-card__icon {
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .advantage-card:hover .advantage-card__icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .advantage-card__icon::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      background: radial-gradient(circle, rgba(45, 157, 120, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .advantage-card:hover .advantage-card__icon::after {
+      opacity: 1;
+    }
+
+    /* Section Headers Enhancement */
+    .section-header {
+      position: relative;
+    }
+
+    .section-header::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary-700), var(--color-accent-700));
+      border-radius: var(--radius-full);
+    }
+
+    /* Program Card Enhancements */
+    .program-card {
+      position: relative;
+    }
+
+    .program-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 40px rgba(45, 157, 120, 0.15);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .program-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Room Card Slider Enhancement */
+    .rooms-slider__slide {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .rooms-slider__slide:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Promotion Card Badge Pulse */
+    .promotion-card__badge,
+    .program-card__badge {
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Review Card Avatar Glow */
+    .review-card__avatar {
+      position: relative;
+    }
+
+    .review-card__avatar::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      background: radial-gradient(circle, rgba(45, 157, 120, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .review-card:hover .review-card__avatar::before {
+      opacity: 1;
+    }
+
+    /* CTA Section Enhancement */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      animation: rotateBg 30s linear infinite;
+    }
+
+    @keyframes rotateBg {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cta-section .section-title,
+    .cta-section .section-subtitle {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal--active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger animation for grids */
+    .advantages-grid .advantage-card,
+    .programs-grid .program-card,
+    .reviews-grid .review-card {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .advantages-grid .advantage-card:nth-child(1) { animation-delay: 0.1s; }
+    .advantages-grid .advantage-card:nth-child(2) { animation-delay: 0.2s; }
+    .advantages-grid .advantage-card:nth-child(3) { animation-delay: 0.3s; }
+    .advantages-grid .advantage-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Enhanced Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero__badge {
+        font-size: var(--font-size-xs);
+        padding: var(--space-1) var(--space-3);
+      }
+
+      .hero__stats {
+        gap: var(--space-4);
+      }
+
+      .stat-item {
+        min-width: 90px;
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .stat-item__value {
+        font-size: var(--font-size-2xl);
+      }
+
+      .quick-booking {
+        padding: var(--space-5);
+      }
+    }
+  </style>
+</body>
+</html>

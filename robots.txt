@@ -1,0 +1,16 @@
+# robots.txt для Санаторий Щучинск
+# https://shchuchinsk-sanatorium.kz/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://shchuchinsk-sanatorium.kz/sitemap.xml
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*?*honeypot=
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

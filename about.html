@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Primary Meta Tags -->
+  <title>О санатории Щучинск — История, врачи, лицензии | Официальный сайт</title>
+  <meta name="description" content="Санаторий Щучинск — более 50 лет опыта. Современные медицинские программы, квалифицированные врачи, лицензированные услуги.">
+  <meta name="keywords" content="о санатории, история, врачи, лицензии, Щучинск">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="О санатории Щучинск">
+  <meta property="og:description" content="Более 50 лет заботимся о вашем здоровье">
+  <meta property="og:url" content="https://shchuchinsk-sanatorium.kz/about">
+  <meta property="og:site_name" content="Санаторий Щучинск">
+  
+  <!-- Canonical -->
+  <link rel="canonical" href="https://shchuchinsk-sanatorium.kz/about">
+  
+  <!-- Alternate Languages -->
+  <link rel="alternate" hreflang="ru" href="https://shchuchinsk-sanatorium.kz/ru/about">
+  <link rel="alternate" hreflang="kk" href="https://shchuchinsk-sanatorium.kz/kk/about">
+  <link rel="alternate" hreflang="en" href="https://shchuchinsk-sanatorium.kz/en/about">
+  <link rel="alternate" hreflang="x-default" href="https://shchuchinsk-sanatorium.kz/about">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Critical CSS -->
+  <style>
+    :root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,-apple-system,sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{color-scheme:light dark}
+    body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0;transition:opacity 0.3s ease}
+    body.loaded{opacity:1}
+    .skip-link{position:absolute;top:-40px;left:0;background:var(--color-primary);color:#fff;padding:8px 16px;z-index:1000}
+    .skip-link:focus{top:0}
+  </style>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  
+  <!-- Page Specific CSS -->
+  <style>
+    .page-header {
+      padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-12);
+      background: linear-gradient(135deg, var(--color-warm-200), var(--color-neutral-100));
+    }
+    
+    .page-header__title {
+      font-size: var(--font-size-5xl);
+      text-align: center;
+      margin-bottom: var(--space-4);
+    }
+    
+    .page-header__subtitle {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      text-align: center;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    
+    .page-breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+      font-size: var(--font-size-sm);
+    }
+    
+    .page-breadcrumb a {
+      color: var(--color-text-secondary);
+    }
+    
+    .page-breadcrumb a:hover {
+      color: var(--color-accent-700);
+    }
+    
+    .page-breadcrumb__separator {
+      color: var(--color-text-tertiary);
+    }
+    
+    .page-breadcrumb__current {
+      color: var(--color-text);
+      font-weight: var(--font-weight-medium);
+    }
+    
+    .history-section {
+      padding-block: var(--space-16);
+    }
+    
+    .history-grid {
+      display: grid;
+      gap: var(--space-12);
+    }
+    
+    @media (min-width: 1024px) {
+      .history-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+    
+    .history-content h3 {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--space-6);
+    }
+    
+    .history-content p {
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-relaxed);
+      margin-bottom: var(--space-4);
+    }
+    
+    .history-timeline {
+      position: relative;
+      padding-left: var(--space-8);
+    }
+    
+    .history-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--color-accent-700);
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-bottom: var(--space-8);
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-8) - 6px);
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      background: var(--color-accent-700);
+      border-radius: 50%;
+      border: 3px solid var(--color-bg);
+    }
+    
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    
+    .timeline-item__year {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary-700);
+      margin-bottom: var(--space-2);
+    }
+    
+    .timeline-item__content {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+    }
+    
+    .values-section {
+      padding-block: var(--space-16);
+      background: var(--color-bg-secondary);
+    }
+    
+    .values-grid {
+      display: grid;
+      gap: var(--space-8);
+    }
+    
+    @media (min-width: 768px) {
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .values-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .value-card {
+      text-align: center;
+      padding: var(--space-8);
+      background: var(--color-surface);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .value-card__icon {
+      width: 80px;
+      height: 80px;
+      margin-inline: auto;
+      margin-bottom: var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent-700);
+      background: var(--color-warm-200);
+      border-radius: var(--radius-full);
+    }
+    
+    .value-card__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-2);
+    }
+    
+    .value-card__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    
+    .awards-section {
+      padding-block: var(--space-16);
+    }
+    
+    .awards-grid {
+      display: grid;
+      gap: var(--space-8);
+    }
+    
+    @media (min-width: 640px) {
+      .awards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .awards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .award-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-8);
+      background: var(--color-surface);
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--color-border-light);
+      text-align: center;
+    }
+    
+    .award-card__icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: var(--space-5);
+      color: var(--color-accent-700);
+    }
+    
+    .award-card__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-2);
+    }
+    
+    .award-card__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link" aria-current="page">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link mobile-nav__link--active">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="page-breadcrumb" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="page-breadcrumb__separator">/</span>
+          <span class="page-breadcrumb__current">О санатории</span>
+        </nav>
+        <h1 class="page-header__title">О санатории</h1>
+        <p class="page-header__subtitle">Более 50 лет заботимся о вашем здоровье в сердце казахстанской природы</p>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section section">
+      <div class="container">
+        <div class="history-grid">
+          <div class="history-content">
+            <h3>Наша история</h3>
+            <p>Санаторий «Щучинск» был основан в 1970 году как лечебно-оздоровительный комплекс для работников промышленности. Уже в первые годы работы санаторий зарекомендовал себя как центр высококачественного санаторно-курортного лечения.</p>
+            
+            <p>За более чем 50 лет мы прошли путь от небольшого лечебного учреждения до современного медицинского центра с передовым оборудованием и квалифицированными специалистами.</p>
+            
+            <p>Сегодня санаторий «Щучинск» — это флагман санаторно-курортной отрасли Казахстана, принимающий ежегодно более 10 000 гостей из Казахстана, России, стран СНГ и дальнего зарубежья.</p>
+          </div>
+          
+          <div class="history-timeline">
+            <div class="timeline-item">
+              <div class="timeline-item__year">1970</div>
+              <div class="timeline-item__content">Основание санатория «Щучинск». Открытие первых 50 номеров и лечебного корпуса.</div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-item__year">1985</div>
+              <div class="timeline-item__content">Расширение санатория. Построен новый спальный корпус на 150 мест, открыт бассейн с минеральной водой.</div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-item__year">2005</div>
+              <div class="timeline-item__content">Полная реконструкция. Внедрение современных медицинских технологий и стандартов сервиса.</div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-item__year">2015</div>
+              <div class="timeline-item__content">Получение международной сертификации ISO 9001. Признание лучшим санаторием Казахстана.</div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-item__year">2024</div>
+              <div class="timeline-item__content">Запуск нового SPA-комплекса и обновление номерного фонда. 120 программ лечения.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Наши ценности</h2>
+          <p class="section-subtitle">Принципы, которыми мы руководствуемся в работе</p>
+        </header>
+        
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M14 20L18 24L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Качество</h3>
+            <p class="value-card__desc">Строгий контроль всех услуг и постоянное улучшение процессов</p>
+          </article>
+          
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4L4 14V34L20 44L36 34V14L20 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M20 14V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Безопасность</h3>
+            <p class="value-card__desc">Приоритет здоровья и безопасности гостей и персонала</p>
+          </article>
+          
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 20C12 20 16 26 20 26C24 26 28 20 28 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Забота</h3>
+            <p class="value-card__desc">Индивидуальный подход и внимание к каждому гостю</p>
+          </article>
+          
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L6 20L20 34L34 20L20 6Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                <circle cx="20" cy="20" r="6" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Профессионализм</h3>
+            <p class="value-card__desc">Команда квалифицированных специалистов высшей категории</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards-section section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Награды и признание</h2>
+          <p class="section-subtitle">Наши достижения и сертификаты</p>
+        </header>
+        
+        <div class="awards-grid">
+          <article class="award-card">
+            <svg class="award-card__icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="3" fill="none"/>
+              <path d="M50 20V50L70 65" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="8" fill="currentColor"/>
+            </svg>
+            <h3 class="award-card__title">Лучший санаторий Казахстана</h3>
+            <p class="award-card__desc">2023 год</p>
+          </article>
+          
+          <article class="award-card">
+            <svg class="award-card__icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="20" y="15" width="60" height="70" rx="5" stroke="currentColor" stroke-width="3" fill="none"/>
+              <path d="M35 35H65M35 50H65M35 65H55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="50" cy="25" r="8" stroke="currentColor" stroke-width="3" fill="none"/>
+            </svg>
+            <h3 class="award-card__title">Сертификат ISO 9001</h3>
+            <p class="award-card__desc">Система менеджмента качества</p>
+          </article>
+          
+          <article class="award-card">
+            <svg class="award-card__icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M50 10L60 35L85 35L65 50L75 75L50 60L25 75L35 50L15 35L40 35L50 10Z" stroke="currentColor" stroke-width="3" fill="none"/>
+              <circle cx="50" cy="50" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+            </svg>
+            <h3 class="award-card__title">5 звёзд</h3>
+            <p class="award-card__desc">Категория санатория</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section" style="background: var(--color-primary-800); text-align: center;">
+      <div class="container">
+        <h2 class="section-title" style="color: var(--color-neutral-0); margin-bottom: var(--space-4);">Готовы посетить нас?</h2>
+        <p class="section-subtitle" style="color: var(--color-neutral-300); max-width: 600px; margin-inline: auto; margin-bottom: var(--space-8);">Забронируйте путёвку прямо сейчас и получите скидку 20% при раннем бронировании</p>
+        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+          <a href="booking.html" class="btn btn--primary btn--lg" style="background: var(--color-neutral-0); color: var(--color-primary-800);">Забронировать</a>
+          <a href="contacts.html" class="btn btn--outline btn--lg" style="border-color: var(--color-neutral-0); color: var(--color-neutral-0);">Контакты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+            <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+            <span class="footer__logo-text">Щучинск</span>
+          </a>
+          <p class="footer__tagline">Гармония природы и здоровья</p>
+          <p class="footer__copyright">© 2025 Санаторий Щучинск. Все права защищены.</p>
+        </div>
+        
+        <div class="footer__nav">
+          <h3 id="footer-title" class="footer__title">Навигация</h3>
+          <ul class="footer__list">
+            <li><a href="about.html">О санатории</a></li>
+            <li><a href="treatment.html">Лечение</a></li>
+            <li><a href="rooms.html">Проживание</a></li>
+            <li><a href="nutrition.html">Питание</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__contacts">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="footer__list footer__list--contacts">
+            <li>
+              <a href="tel:+77163612345">+7 (71636) 1-23-45</a>
+            </li>
+            <li>
+              <a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a>
+            </li>
+            <li>Казахстан, Акмолинская область,<br>г. Щучинск, ул. Курортная, 1</li>
+          </ul>
+        </div>
+        
+        <div class="footer__legal">
+          <h3 class="footer__title">Документы</h3>
+          <ul class="footer__list">
+            <li><a href="#license" target="_blank">Лицензия</a></li>
+            <li><a href="#terms" target="_blank">Условия использования</a></li>
+            <li><a href="#privacy" target="_blank">Политика конфиденциальности</a></li>
+            <li><a href="#cookies" target="_blank">Политика cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p class="footer__disclaimer">Информация на сайте не является публичной офертой. Имеются противопоказания, необходима консультация специалиста.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main-standalone.js" defer></script>
+  
+  <!-- Logo Styles -->
+  <style>
+    .header__logo-img, .footer__logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+    .header__logo, .footer__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  </style>
+</body>
+</html>

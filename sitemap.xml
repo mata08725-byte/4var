@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Главная страница -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shchuchinsk-sanatorium.kz/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://shchuchinsk-sanatorium.kz/?lang=kk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shchuchinsk-sanatorium.kz/?lang=en"/>
+  </url>
+  
+  <!-- О санатории -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#about</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Лечение и программы -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#treatment</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Проживание -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#rooms</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Питание -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#nutrition</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Галерея -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#gallery</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Отзывы -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#reviews</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- Контакты -->
+  <url>
+    <loc>https://shchuchinsk-sanatorium.kz/#contacts</loc>
+    <lastmod>2025-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+</urlset>

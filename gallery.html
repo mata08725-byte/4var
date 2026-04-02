@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея | Санаторий Щучинск</title>
+  <meta name="description" content="Фотографии территории, номеров, бассейна и инфраструктуры санатория Щучинск.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <style>:root{--color-bg:#ffffff;--color-text:#1a1a1a;--color-primary:#1a4d3e;--color-accent:#2d9d78;--font-main:'Manrope',system-ui,sans-serif}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.6;opacity:0}body.loaded{opacity:1}</style>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <style>
+    .page-header{padding:calc(var(--header-height)+var(--space-12)) 0 var(--space-12);background:linear-gradient(135deg,var(--color-primary-800),var(--color-primary-600));color:#fff}.page-header__title,.page-header__subtitle{color:#fff;text-align:center}.page-header__title{font-size:var(--font-size-5xl);margin-bottom:var(--space-4)}.page-header__subtitle{font-size:var(--font-size-lg);max-width:600px;margin-inline:auto}
+    .page-breadcrumb{display:flex;justify-content:center;gap:var(--space-2);margin-bottom:var(--space-8);font-size:var(--font-size-sm)}.page-breadcrumb a{color:var(--color-neutral-300)}.page-breadcrumb a:hover{color:#fff}.page-breadcrumb__separator{color:var(--color-neutral-400)}.page-breadcrumb__current{font-weight:var(--font-weight-medium)}
+    .gallery-filter{padding-block:var(--space-8);text-align:center}.gallery-filter__btn{padding:var(--space-2) var(--space-4);margin:var(--space-2);border:2px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius-full);cursor:pointer;font-size:var(--font-size-sm)}.gallery-filter__btn:hover{border-color:var(--color-accent-700)}.gallery-filter__btn--active{background:var(--color-accent-700);color:#fff;border-color:var(--color-accent-700)}
+    .gallery-main{padding-block:var(--space-8)}.gallery-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(2,1fr)}@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1024px){.gallery-grid{grid-template-columns:repeat(4,1fr)}}
+    .gallery-item{position:relative;aspect-ratio:1/1;border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;background:var(--color-bg-secondary)}.gallery-item--large{grid-row:span 2;aspect-ratio:auto}.gallery-item--wide{grid-column:span 2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}.gallery-item:hover img{transform:scale(1.1)}
+    .gallery-item__overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);color:#fff;opacity:0;transition:opacity 0.3s;border:none;cursor:pointer}.gallery-item:hover .gallery-item__overlay{opacity:1}
+    .gallery-categories{padding-block:var(--space-16)}.category-section{margin-bottom:var(--space-12)}.category-section__title{font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-6);padding-bottom:var(--space-3);border-bottom:2px solid var(--color-accent-700)}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a href="index.html" class="header__logo" aria-label="Санаторий Щучинск — главная страница">
+        <img src="assets/images/logo.png" alt="Санаторий Щучинск" class="header__logo-img" width="48" height="48">
+        <span class="header__logo-text">Щучинск</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <ul class="nav-list header__nav-list">
+          <li class="nav-list__item"><a href="about.html" class="nav-list__link">О санатории</a></li>
+          <li class="nav-list__item"><a href="treatment.html" class="nav-list__link">Лечение</a></li>
+          <li class="nav-list__item"><a href="rooms.html" class="nav-list__link">Проживание</a></li>
+          <li class="nav-list__item"><a href="nutrition.html" class="nav-list__link">Питание</a></li>
+          <li class="nav-list__item"><a href="gallery.html" class="nav-list__link" aria-current="page">Галерея</a></li>
+          <li class="nav-list__item"><a href="contacts.html" class="nav-list__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Выбор языка">
+          <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="ru" aria-current="true">RU</button>
+          <button class="lang-switcher__btn" data-lang="kk">KZ</button>
+          <button class="lang-switcher__btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+          <svg class="theme-toggle__icon theme-toggle__icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Book Button -->
+        <a href="booking.html" class="btn btn--primary header__book-btn">
+          <span>Забронировать</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" data-mobile-menu aria-label="Открыть меню" aria-expanded="false">
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+          <span class="mobile-menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" data-mobile-nav-overlay aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <ul class="mobile-nav__list">
+        <li><a href="about.html" class="mobile-nav__link">О санатории</a></li>
+        <li><a href="treatment.html" class="mobile-nav__link">Лечение</a></li>
+        <li><a href="rooms.html" class="mobile-nav__link">Проживание</a></li>
+        <li><a href="nutrition.html" class="mobile-nav__link">Питание</a></li>
+        <li><a href="gallery.html" class="mobile-nav__link mobile-nav__link--active">Галерея</a></li>
+        <li><a href="contacts.html" class="mobile-nav__link">Контакты</a></li>
+        <li><a href="booking.html" class="mobile-nav__link mobile-nav__link--accent">Забронировать</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="page-header"><div class="container"><nav class="page-breadcrumb"><a href="index.html">Главная</a><span class="page-breadcrumb__separator">/</span><span class="page-breadcrumb__current">Галерея</span></nav><h1 class="page-header__title">Фотогалерея</h1><p class="page-header__subtitle">Посмотрите на наш санаторий своими глазами</p></div></section>
+    <section class="gallery-filter"><div class="container">
+      <button class="gallery-filter__btn gallery-filter__btn--active" data-filter="all">Все фото</button>
+      <button class="gallery-filter__btn" data-filter="territory">Территория</button>
+      <button class="gallery-filter__btn" data-filter="rooms">Номера</button>
+      <button class="gallery-filter__btn" data-filter="pool">Бассейн</button>
+      <button class="gallery-filter__btn" data-filter="food">Питание</button>
+      <button class="gallery-filter__btn" data-filter="treatment">Лечение</button>
+    </div></section>
+    <section class="gallery-main"><div class="container">
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-item--large" data-category="territory"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect fill='%231a4d3e' width='400' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EТерритория%3C/text%3E%3C/svg%3E" alt="Территория" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="pool"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%234a9dc9' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='20'%3EБассейн%3C/text%3E%3C/svg%3E" alt="Бассейн" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="rooms"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23c9a96a' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='20'%3EНомер%3C/text%3E%3C/svg%3E" alt="Номер" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="treatment"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%232d9d78' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='20'%3EСПА%3C/text%3E%3C/svg%3E" alt="СПА" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item gallery-item--wide" data-category="territory"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Crect fill='%234a9dc9' width='600' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='24'%3EОзеро Щучье%3C/text%3E%3C/svg%3E" alt="Озеро" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="food"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23a8d8c8' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='20'%3EРесторан%3C/text%3E%3C/svg%3E" alt="Ресторан" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="rooms"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23e8dcc8' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='20'%3EЛюкс%3C/text%3E%3C/svg%3E" alt="Люкс" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="treatment"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23236352' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='20'%3EФизио%3C/text%3E%3C/svg%3E" alt="Физиотерапия" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+        <div class="gallery-item" data-category="territory"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%238bc98b' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%231a4d3e' font-size='20'%3EПарк%3C/text%3E%3C/svg%3E" alt="Парк" loading="lazy"><button class="gallery-item__overlay" aria-label="Увеличить">🔍</button></div>
+      </div>
+    </div></section>
+    <section class="gallery-categories"><div class="container">
+      <div class="category-section"><h2 class="category-section__title">🏨 Территория</h2><div class="gallery-grid"><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%231a4d3e' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EГлавный вход%3C/text%3E%3C/svg%3E" alt="Главный вход" loading="lazy"></div><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%232d5a4a' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EАллея%3C/text%3E%3C/svg%3E" alt="Аллея" loading="lazy"></div><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%233d6a5a' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EБеседка%3C/text%3E%3C/svg%3E" alt="Беседка" loading="lazy"></div></div></div>
+      <div class="category-section"><h2 class="category-section__title">🏊 Бассейн и СПА</h2><div class="gallery-grid"><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%234a9dc9' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EБассейн%3C/text%3E%3C/svg%3E" alt="Бассейн" loading="lazy"></div><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%235aadc9' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EСауна%3C/text%3E%3C/svg%3E" alt="Сауна" loading="lazy"></div><div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%236abdc9' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='18'%3EХаммам%3C/text%3E%3C/svg%3E" alt="Хаммам" loading="lazy"></div></div></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer__grid">
+    <div class="footer__brand"><a href="index.html" class="footer__logo"><svg class="footer__logo-icon" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 4L4 14V34L24 44L44 34V14L24 4Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M24 14V34M14 24H34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="footer__logo-text">Щучинск</span></a><p class="footer__tagline">Гармония природы и здоровья</p></div>
+    <div class="footer__nav"><h3 class="footer__title">Навигация</h3><ul class="footer__list"><li><a href="about.html">О санатории</a></li><li><a href="treatment.html">Лечение</a></li><li><a href="rooms.html">Проживание</a></li><li><a href="nutrition.html">Питание</a></li><li><a href="gallery.html">Галерея</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
+    <div class="footer__contacts"><h3 class="footer__title">Контакты</h3><ul class="footer__list"><li><a href="tel:+77163612345">+7 (71636) 1-23-45</a></li><li><a href="mailto:info@shchuchinsk-sanatorium.kz">info@shchuchinsk-sanatorium.kz</a></li></ul></div>
+  </div></div></footer>
+  <script src="js/main-standalone.js" defer></script>
+</body>
+</html>
